@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Portofolio Rian Fadila, Data Analyst di Purwokerto. Dashboard Tableau, analisis SDM, dan peramalan penjualan dengan XGBoost." />
+  <title>Rian Fadila — Data Analyst</title>
+
+  <!-- Fonts (with graceful system fallbacks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231E3A8A'/%3E%3Cstop offset='50%25' stop-color='%237E22CE'/%3E%3Cstop offset='100%25' stop-color='%23DB2777'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b1326'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23dae2fd' font-family='sans-serif' font-weight='700' font-size='26'%3ERF%3C/text%3E%3C/svg%3E" />
+</head>
+
+<body>
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Ambient Background Effects -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="glow glow-3"></div>
+    <div class="grid-overlay"></div>
+    <div id="cursor-spotlight" class="cursor-spotlight"></div>
+  </div>
+
+  <!-- Header & Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="Beranda">
+        <span class="brand-badge" id="brand-initials">RF</span>
+        <span class="brand-text" id="brand-tag">rian.dev</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navigasi utama">
+        <a href="#home" class="nav-link active" data-i18n="nav.home">Beranda</a>
+        <a href="#about" class="nav-link" data-i18n="nav.about">Data Diri</a>
+        <a href="#experience" class="nav-link" data-i18n="nav.experience">Pengalaman</a>
+        <a href="#projects" class="nav-link" data-i18n="nav.projects">Proyek</a>
+        <a href="#certificates" class="nav-link" data-i18n="nav.certificates">Sertifikat</a>
+        <a href="#contact" class="nav-link" data-i18n="nav.contact">Kontak</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="cmd-trigger" class="icon-btn cmd-btn" type="button" aria-label="Buka pencarian cepat (Ctrl+K)"
+          title="Cari cepat (Ctrl+K)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <span class="kbd-hint">Ctrl K</span>
+        </button>
+
+        <button id="lang-toggle" class="icon-btn lang-btn" type="button" aria-label="Ganti bahasa"
+          title="Ganti Bahasa (ID / EN)">
+          <span id="lang-label">ID</span>
+        </button>
+
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Ganti tema gelap atau terang"
+          title="Ganti Tema">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+
+        <button id="mobile-menu-btn" class="icon-btn mobile-only" type="button" aria-label="Buka menu navigasi"
+          aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" x2="20" y1="6" y2="6" />
+            <line x1="4" x2="20" y1="12" y2="12" />
+            <line x1="4" x2="20" y1="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+    <nav class="mobile-nav" aria-label="Navigasi seluler">
+      <a href="#home" class="mobile-nav-link" data-i18n="nav.home">Beranda</a>
+      <a href="#about" class="mobile-nav-link" data-i18n="nav.about">Data Diri</a>
+      <a href="#experience" class="mobile-nav-link" data-i18n="nav.experience">Pengalaman</a>
+      <a href="#projects" class="mobile-nav-link" data-i18n="nav.projects">Proyek</a>
+      <a href="#certificates" class="mobile-nav-link" data-i18n="nav.certificates">Sertifikat</a>
+      <a href="#contact" class="mobile-nav-link" data-i18n="nav.contact">Kontak</a>
+    </nav>
+  </div>
+
+  <main>
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="availability-pill" id="hero-availability">
+            <span class="pulse-dot"></span>
+            <span id="availability-text">Terbuka untuk Peluang Kerja & Kolaborasi</span>
+          </div>
+
+          <h1 class="hero-title" id="hero-name">Rian Fadila</h1>
+          <p class="hero-role" id="hero-headline">Data Analyst</p>
+          <p class="hero-summary" id="hero-summary">Dashboard Tableau, analisis data, dan peramalan penjualan.</p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">
+              <span data-i18n="hero.ctaProjects">Lihat Proyek</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary">
+              <span data-i18n="hero.ctaContact">Hubungi Saya</span>
+            </a>
+            <button id="print-cv-btn" class="btn btn-ghost" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9V2h12v7" />
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                <rect width="12" height="8" x="6" y="14" />
+              </svg>
+              <span data-i18n="hero.ctaResume">Cetak CV</span>
+            </button>
+          </div>
+
+          <div class="hero-socials" id="hero-socials" aria-label="Tautan media sosial"></div>
+        </div>
+
+        <!-- Profile Photo with Backlight -->
+        <div class="hero-visual reveal">
+          <div class="hero-photo-wrap" id="tilt-card">
+            <div class="hero-backlight" aria-hidden="true"></div>
+            <div class="hero-backlight-core" aria-hidden="true"></div>
+            <img id="hero-photo" src="assets/profile.png" alt="Foto Profil" class="hero-photo-img" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT / DATA DIRI SECTION ==================== -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" data-i18n="about.eyebrow">01 / Data Diri</span>
+          <h2 class="section-title" data-i18n="about.title">Profil &amp; Keahlian</h2>
+          <p class="section-subtitle" data-i18n="about.subtitle">
+            Ringkasan latar belakang, informasi pribadi, dan teknologi yang saya gunakan sehari-hari.
+          </p>
+        </div>
+
+        <!-- Stats Strip -->
+        <div class="stats-grid reveal" id="stats-grid"></div>
+
+        <div class="about-grid">
+          <!-- Personal Details Card -->
+          <div class="card about-details-card reveal">
+            <h3 class="card-heading" data-i18n="about.personalInfoTitle">Informasi Pribadi</h3>
+            <dl class="personal-details-list" id="personal-details-list"></dl>
+          </div>
+
+          <!-- Interactive Skills Matrix -->
+          <div class="card skills-card reveal">
+            <div class="skills-header">
+              <h3 class="card-heading" data-i18n="about.skillsTitle">Keahlian Teknis</h3>
+              <div class="filter-pills" id="skill-filters" role="tablist" aria-label="Filter kategori keahlian"></div>
+            </div>
+            <div class="skills-list" id="skills-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EXPERIENCE SECTION ==================== -->
+    <section id="experience" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" data-i18n="exp.eyebrow">02 / Pengalaman</span>
+          <h2 class="section-title" data-i18n="exp.title">Perjalanan Karier &amp; Pendidikan</h2>
+          <p class="section-subtitle" data-i18n="exp.subtitle">
+            Pengalaman kerja profesional, proyek freelance, serta latar belakang akademik saya.
+          </p>
+        </div>
+
+        <div class="toolbar reveal">
+          <div class="filter-pills" id="exp-filters" role="tablist" aria-label="Filter pengalaman"></div>
+        </div>
+
+        <div class="timeline" id="experience-timeline"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PROJECTS SECTION ==================== -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" data-i18n="proj.eyebrow">03 / Portofolio</span>
+          <h2 class="section-title" data-i18n="proj.title">Proyek Pilihan</h2>
+          <p class="section-subtitle" data-i18n="proj.subtitle">
+            Kumpulan aplikasi web, antarmuka pengguna, dan alat bantu pengembang yang pernah saya bangun. Klik kartu
+            untuk melihat detail lengkap.
+          </p>
+        </div>
+
+        <div class="projects-toolbar reveal">
+          <div class="filter-pills" id="project-filters" role="tablist" aria-label="Filter kategori proyek"></div>
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input type="search" id="project-search" placeholder="Cari proyek atau teknologi..."
+              aria-label="Cari proyek" />
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid"></div>
+        <div id="projects-empty" class="empty-state hidden">
+          <p data-i18n="proj.empty">Tidak ada proyek yang cocok dengan filter atau pencarian Anda.</p>
+          <button id="reset-project-filters" class="btn btn-secondary" type="button" data-i18n="proj.reset">Reset
+            Filter</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="certificates" class="section section-alt" aria-labelledby="certificates-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" data-i18n="cert.eyebrow">04 / Sertifikat</span>
+          <h2 id="certificates-title" class="section-title" data-i18n="cert.title">Pelatihan dan Sertifikasi</h2>
+        </div>
+        <div class="filter-pills" id="certificate-filters" role="group" aria-labelledby="certificates-title"></div>
+        <div id="certificate-list"></div>
+        <template id="certificate-card">
+          <article class="card certificate-card">
+            <button class="certificate-thumb" type="button" aria-haspopup="dialog" hidden>
+              <img alt="" loading="lazy" decoding="async" width="680" height="481">
+              <span>
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/>
+                </svg>
+                <b></b>
+              </span>
+            </button>
+            <div class="certificate-info">
+              <p class="certificate-issuer"></p>
+              <h3></h3>
+              <div class="certificate-bottom">
+                <time></time>
+                <div class="certificate-links">
+                  <a></a>
+                  <a class="transcript-link" target="_blank" rel="noopener noreferrer" hidden></a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </template>
+        <dialog id="certificate-dialog" aria-labelledby="certificate-heading">
+          <div class="certificate-dialog-bar">
+            <h3 id="certificate-heading"></h3>
+            <form method="dialog"><button type="submit" class="icon-btn" autofocus>×</button></form>
+          </div>
+          <img alt="">
+          <div class="certificate-dialog-bar">
+            <p></p>
+            <div class="certificate-links">
+              <a class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer"></a>
+              <a class="transcript-link btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer" hidden></a>
+            </div>
+          </div>
+        </dialog>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT SECTION ==================== -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" data-i18n="contact.eyebrow">05 / Kontak</span>
+          <h2 class="section-title" data-i18n="contact.title">Mari Berkolaborasi</h2>
+          <p class="section-subtitle" data-i18n="contact.subtitle">
+            Tertarik berdiskusi mengenai proyek baru, posisi full-time, atau sekadar menyapa? Kirimkan pesan langsung
+            melalui formulir atau email di bawah ini.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Contact Info Column -->
+          <div class="contact-info reveal">
+            <div class="card contact-card">
+              <h3 class="card-heading" data-i18n="contact.directTitle">Kontak Langsung</h3>
+
+              <div class="contact-method">
+                <div class="contact-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="20" height="16" x="2" y="4" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
+                </div>
+                <div class="contact-meta">
+                  <span class="contact-label">Email</span>
+                  <a id="contact-email-link" href="mailto:rianfadila.tpm4@gmail.com"
+                    class="contact-value">rianfadila.tpm4@gmail.com</a>
+                </div>
+                <button id="copy-email-btn" class="btn btn-ghost btn-sm" type="button"
+                  data-i18n="contact.copyEmail">Salin</button>
+              </div>
+
+              <div class="contact-method">
+                <div class="contact-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                      d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                </div>
+                <div class="contact-meta">
+                  <span class="contact-label" data-i18n="contact.phoneLabel">Telepon / WhatsApp</span>
+                  <a id="contact-phone" class="contact-value" href="https://wa.me/628895105183">+62 889-5105-183</a>
+                </div>
+              </div>
+
+              <div class="contact-method">
+                <div class="contact-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </div>
+                <div class="contact-meta">
+                  <span class="contact-label" data-i18n="contact.locationLabel">Lokasi</span>
+                  <span id="contact-location" class="contact-value">Jakarta, Indonesia</span>
+                </div>
+              </div>
+
+              <div class="contact-socials-wrap">
+                <span class="contact-label" data-i18n="contact.followLabel">Temukan saya di</span>
+                <div class="contact-socials" id="contact-socials"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form Column -->
+          <div class="contact-form-wrap reveal">
+            <form id="contact-form" method="post" action="/api/contact" class="card contact-form" novalidate>
+              <h3 class="card-heading" data-i18n="contact.formTitle">Kirim Pesan</h3>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="input-name" data-i18n="contact.nameLabel">Nama Anda</label>
+                  <input type="text" id="input-name" name="name" maxlength="80" required placeholder="Contoh: Budi Santoso"
+                    autocomplete="name" />
+                  <span class="field-error" id="error-name" aria-live="polite"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="input-email" data-i18n="contact.emailLabel">Alamat Email</label>
+                  <input type="email" id="input-email" name="email" maxlength="254" required placeholder="nama@email.com"
+                    autocomplete="email" />
+                  <span class="field-error" id="error-email" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="input-subject" data-i18n="contact.subjectLabel">Subjek</label>
+                <input type="text" id="input-subject" name="subject" maxlength="150" required
+                  placeholder="Diskusi Proyek / Penawaran Kerja" />
+                <span class="field-error" id="error-subject" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <div class="label-row">
+                  <label for="input-message" data-i18n="contact.messageLabel">Pesan</label>
+                  <span class="char-counter" id="char-counter">0 / 500</span>
+                </div>
+                <textarea id="input-message" name="message" rows="5" maxlength="500" required
+                  placeholder="Ceritakan detail kebutuhan atau pesan Anda..."></textarea>
+                <span class="field-error" id="error-message" aria-live="polite"></span>
+              </div>
+
+              <p class="draft-note" data-i18n="contact.note">Pesan akan dikirim langsung ke email Rian.</p>
+              <p id="contact-status" role="status" aria-live="polite" hidden></p>
+              <div class="form-actions">
+                <button type="submit" id="submit-btn" class="btn btn-primary">
+                  <span data-i18n="contact.submit">Kirim Pesan</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m22 2-7 20-4-9-9-4Z" />
+                    <path d="M22 2 11 13" />
+                  </svg>
+                </button>
+                <button type="button" id="copy-message-btn" class="btn btn-ghost">
+                  <span data-i18n="contact.copyMessage">Salin Pesan</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">
+        &copy; <span id="footer-year">2026</span> <span id="footer-name">Rian Fadila</span>.
+        <span data-i18n="footer.builtWith">Dibangun dengan HTML, CSS &amp; Vanilla JavaScript.</span>
+      </p>
+      <button id="back-to-top" class="btn btn-ghost btn-sm" type="button" aria-label="Kembali ke atas">
+        <span data-i18n="footer.backToTop">Ke Atas</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="m18 15-6-6-6 6" />
+        </svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- ==================== PROJECT DETAIL MODAL ==================== -->
+  <div id="project-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-panel">
+      <div class="modal-top">
+        <span class="modal-badge" id="modal-category">Web App</span>
+        <button id="modal-close" class="icon-btn" type="button" aria-label="Tutup modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="modal-visual" class="modal-visual"></div>
+      <div class="modal-body">
+        <div class="modal-meta-row">
+          <h3 id="modal-title" class="modal-title"></h3>
+          <span id="modal-year" class="modal-year"></span>
+        </div>
+        <p id="modal-desc" class="modal-desc"></p>
+        <h4 class="modal-subheading" data-i18n="modal.highlights">Sorotan Fitur</h4>
+        <ul id="modal-highlights" class="modal-highlights"></ul>
+        <div id="modal-tags" class="tag-list"></div>
+        <div class="modal-actions">
+          <a id="modal-demo" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            <span data-i18n="modal.liveDemo">Live Demo</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 3h6v6" />
+              <path d="M10 14 21 3" />
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+            </svg>
+          </a>
+          <a id="modal-repo" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            <span data-i18n="modal.sourceCode">Kode Sumber</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== COMMAND PALETTE (CTRL+K) ==================== -->
+  <div id="cmd-palette" class="modal-backdrop cmd-backdrop" role="dialog" aria-modal="true" aria-label="Pencarian cepat"
+    hidden>
+    <div class="cmd-panel">
+      <div class="cmd-input-row">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <input type="text" id="cmd-input" placeholder="Ketik perintah, bagian, atau nama proyek..."
+          autocomplete="off" />
+        <span class="kbd-hint">ESC</span>
+      </div>
+      <ul id="cmd-results" class="cmd-results" role="listbox"></ul>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Scripts (deferred, classic order so it works both on HTTP and file://) -->
+  <script defer src="js/data.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+
+</html>
